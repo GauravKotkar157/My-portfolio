@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaurav Kotkar Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(-45deg,#0f172a,#1e293b,#0ea5e9,#6366f1);
+    background-size:400% 400%;
+    animation:gradientBG 10s ease infinite;
+    color:white;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0%}
+    50%{background-position:100%}
+    100%{background-position:0%}
+}
+
+nav{
+    position:fixed;
+    width:100%;
+    background:rgba(0,0,0,0.5);
+    padding:15px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+nav a{
+    color:white;
+    margin:15px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+header{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+header h1{
+    font-size:50px;
+}
+
+header p{
+    font-size:20px;
+    margin-top:10px;
+}
+
+.profile{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    margin-top:20px;
+    object-fit:cover;
+    border:4px solid #38bdf8;
+    box-shadow:0 0 20px #38bdf8;
+}
+
+section{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    margin:15px;
+    padding:20px;
+    border-radius:15px;
+    display:inline-block;
+    width:250px;
+    transition:0.4s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:scale(1.1);
+    background:rgba(255,255,255,0.2);
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.modal img{
+    max-width:80%;
+    border-radius:10px;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.email-box img{
+    width:30px;
+    cursor:pointer;
+}
+
+.hidden-email{
+    display:none;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+<header id="home">
+<h1>Gaurav Kotkar</h1>
+<p id="typing"></p>
+
+<img src="https://i.postimg.cc/qhMkYwRt/your-image.jpg" class="profile">
+
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="fade">
+<h2>About Me</h2>
+<p>I am a first-year engineering student passionate about programming and problem solving.</p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="fade">
+<h2>Skills</h2>
+<div class="card">Linux</div>
+<div class="card">Fundamental Programming</div>
+<div class="card">C, C++, Python</div>
+<div class="card">DSA in C++</div>
+</section>
+
+<!-- EDUCATION -->
+<section class="fade">
+<h2>Education</h2>
+<div class="card">B.Tech - MIT AOE (Pursuing)</div>
+<div class="card">12th - M.P College</div>
+<div class="card">10th - Army Public School</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="fade">
+<h2>Projects</h2>
+
+<div class="card" onclick="showImage('https://i.postimg.cc/n9GGzHx1/your-image.jpg')">
+Projectile Motion Model
+</div>
+
+<div class="card" onclick="showImage('https://i.postimg.cc/DW4QGQFx/your-image.jpg')">
+Design Thinking Project
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade">
+<h2>Contact</h2>
+
+<div class="email-box">
+<img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" onclick="toggleEmail()">
+<p>Click icon to view email</p>
+</div>
+
+<div id="email" class="hidden-email">
+gauravkotkar30@gmail.com
+</div>
+
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeModal()">
+<span class="close">✖</span>
+<img id="modal-img">
+<p id="caption" style="margin-top:10px;"></p>
+</div>
+
+<footer>
+<p>© 2026 Gaurav Kotkar</p>
+</footer>
+
+<script>
+
+const text = "Software Engineer | Problem Solver 🚀";
+let i=0;
+function type(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type,50);
+    }
+}
+type();
+
+const faders=document.querySelectorAll('.fade');
+window.addEventListener('scroll',()=>{
+    const trigger=window.innerHeight*0.8;
+    faders.forEach(f=>{
+        if(f.getBoundingClientRect().top<trigger){
+            f.classList.add('show');
+        }
+    });
+});
+
+function showImage(src){
+    document.getElementById("modal").style.display="flex";
+    document.getElementById("modal-img").src=src;
+
+    if(src.includes("n9GGzHx1")){
+        document.getElementById("caption").innerText =
+        "Projectile Motion Model";
+    } else {
+        document.getElementById("caption").innerText =
+        "Design Thinking Project";
+    }
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+function toggleEmail(){
+    let e=document.getElementById("email");
+    e.style.display=(e.style.display==="block")?"none":"block";
+}
+
+</script>
+
+</body>
+</html>
